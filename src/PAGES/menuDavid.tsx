@@ -14,7 +14,7 @@ import StarIcon from '@mui/icons-material/Star';
 import MenuIcon from '@mui/icons-material/Menu';
 import AllInboxIcon from '@mui/icons-material/AllInbox';
 import React from 'react';
-import { Star } from '@mui/icons-material';
+import { SevenK, Star } from '@mui/icons-material';
 
 type MenuDavidProps = {
   origen: string;
@@ -67,7 +67,10 @@ const navigate = useNavigate()
   };
   //Esta funcion es la que cambia el estado del drawer de la libreria de mui de drawer, no me pregunten por que usa dos lambdas https://mui.com/material-ui/react-drawer/
 
-    const DrawerList = (    
+  function seleccionaDrawer(){
+    const userData = useSelector((state: RootState) => state.authenticator)
+    if(userData.userRol==="administrador"){
+    return (    
     
     <Box sx={{ width: 250 }} role="presentation" onClick={toggleDrawer(false)}>
         <List>
@@ -112,6 +115,45 @@ const navigate = useNavigate()
     
    );
    //Aqui vamos a añadir nuestros items con sus iconos y un textito de a donde llevan
+    }else{
+      return (    
+    
+    <Box sx={{ width: 250 }} role="presentation" onClick={toggleDrawer(false)}>
+        <List>
+            
+            <Link to={'/'} style={{ textDecoration: 'none', color: 'black' }}>
+                <ListItem disablePadding>
+                    <ListItemButton>
+                        <ListItemIcon>
+                            {<Star />}
+                        </ListItemIcon>
+                        <ListItemText primary="Inicio" />
+                    </ListItemButton>
+                </ListItem>
+            </Link>
+        </List>
+
+    {/* Añado un ultimo icono, como el drawer es comun a las 3 paginas por un tema de programacion eficiente vas a poder ir a tu misma pagina desde la misma lo cual no 
+    deberia ser un problema segun yo, no lo da*/}
+    <Link to="/Home" style={{ textDecoration: "none", color: "black" }}>
+        <ListItem disablePadding>
+          <ListItemButton>
+            <ListItemIcon>
+              <HomeIcon />
+            </ListItemIcon>
+            <ListItemText primary="Home" />
+          </ListItemButton>
+        </ListItem>
+      </Link>
+    </Box>
+    
+   );
+   //Aqui vamos a añadir nuestros items con sus iconos y un textito de a donde llevan
+    }
+  }
+
+
+    
 
 
    
@@ -138,7 +180,7 @@ return(
 
     </AppBar>
     <Drawer open={open} onClose={toggleDrawer(false)}>
-        {DrawerList}
+        {seleccionaDrawer()}
     </Drawer>
 
         <Typography>{origen} de david, Hola soy {userData.userName} y tengo el rol de {userData.userRol} </Typography>

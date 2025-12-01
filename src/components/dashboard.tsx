@@ -48,9 +48,18 @@ export function dashboard() {
 
     if (data > 0) {
       alert("Datos guardados con éxito");
+
+      setFormData({
+      id: 0,
+      nombre: "",
+      marca: "",
+      tipo: "",
+      precio: 0
+    });
     } else {
       alert("No se pudo insertar en la base de datos");
     }
+
   };
 
   const [tableData, setTableData] = useState<FormData[]>([])

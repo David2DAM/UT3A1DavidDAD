@@ -9,6 +9,7 @@ import {  useNavigate } from 'react-router-dom';
 import { useEffect } from 'react'
 import MenuDavid from './menuDavid.tsx'
 import Dashboard from "../components/dashboard.tsx"
+import DashboardUser from "../components/dashboardUser.tsx"
 //Trozo de código donde vamos a usar el useEffect(): siempre los hooks van al principio del componente
 
 
@@ -41,15 +42,24 @@ import Dashboard from "../components/dashboard.tsx"
         }, [isLoggedin, navigate])
 
 
-        
+        function handleDashboard(){
+            if(userData.userRol=== "administrador"){
+                return(
+            <Dashboard/>
+                )
+            }else{
+                return(
+            <DashboardUser/>
+                )
+            }
+        }
             
     return <>
         <Box>
 
             
             <MenuDavid origen="Home"/>
-            <Dashboard/>
-
+            {handleDashboard()}
             
         </Box>
     </>

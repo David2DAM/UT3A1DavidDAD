@@ -16,6 +16,8 @@ function Login() {
   const usr = "david"
   const psswd = "1234"
   //Segurisimo user y contraseña en codigo fuente :)
+  const usrSimple = "juan"
+  const psswdSimple = "123"
 
   const [usuario, setUser] = useState<string>('');
   const [contraseña, setPassword] = useState<string>('');
@@ -31,7 +33,7 @@ function Login() {
       
   const handleSubmit=(e:any)=>{
     e.preventDefault()
-    if(usr === usuario && psswd===contraseña){
+    if((usr === usuario && psswd===contraseña) || (usrSimple === usuario && psswdSimple === contraseña)){
       setLoginStatus("success")
     }else{
       setLoginStatus("error")
@@ -42,10 +44,21 @@ function Login() {
       useEffect(() => {
     if (login === "success") {
 
-        dispatch(authActions.login({
-        name: usuario, //data.user es el nombre de usuario que ha ingresado el usuario
-        rol: "administrador"
+        if(usuario==="david"){
+          dispatch(authActions.login({
+          name: usuario, //data.user es el nombre de usuario que ha ingresado el usuario
+          rol: "administrador"
         }))
+        }else{
+          dispatch(authActions.login({
+          name: usuario, //data.user es el nombre de usuario que ha ingresado el usuario
+          rol: "usuario"
+        }))
+        }
+
+
+        
+
       
         navigate("/home")
     }
